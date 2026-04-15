@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: chat-app
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: chat
@@ -14,9 +14,7 @@ spec:
     spec:
       containers:
       - name: chat-app
-        image: your-dockerhub-username/chat-app:latest
+        image: chat-app:v5
+        imagePullPolicy: IfNotPresent
         ports:
-        - containerPort: 5000
-        env:
-        - name: REDIS_URL
-          value: "redis://redis:6379/0"
+        - containerPort: 5001
